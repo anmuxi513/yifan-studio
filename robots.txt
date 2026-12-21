@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anmuxi513.github.io/yifan-studio/sitemap.xml
