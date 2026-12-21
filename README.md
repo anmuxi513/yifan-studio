@@ -3,6 +3,9 @@
 面向跨境卖家、外贸工厂与海外 DTC 小品牌的 **AI 商品短视频 + 多语种数字人口播** 个人作品集站。
 纯静态站，无框架、无构建步骤、无外部依赖（只用了 Google Fonts，加载失败会自动回退系统字体）。
 
+> **已上线（真实网址）**：https://anmuxi513.github.io/yifan-studio/
+> 仓库：https://github.com/anmuxi513/yifan-studio （GitHub Pages，main 分支根目录）
+
 - 中 / 英一键切换（默认按浏览器语言自动选择，可用 `?lang=zh` 或 `?lang=en` 强制指定）
 - 深色编辑风格 + 荧光绿强调色，桌面 / 平板 / 手机全响应式
 - 5 条完整样片脚本（点击卡片弹出「目标 / 脚本 / 规格 / 为什么有效」的拆解弹窗）
@@ -42,11 +45,11 @@ whatsappUrl: "https://wa.me/8613800000000", // 点击跳转
 upwork / fiverr / linkedin / instagram: "https://..."   // 留 "" 即隐藏该链接
 ```
 
-### ② 首页 SEO 里的占位域名 —— 改 `index.html` 头部
+### ② 自定义域名 —— 改 `index.html` / `robots.txt` / `sitemap.xml`
 
-搜索 `yourdomain.com`，把下面几处换成你的真实域名：
-`<link rel="canonical">`、`og:url`、JSON-LD 里的 `url` / `email`。
-（`og:image` 已指向 `assets/og-cover.png`，已生成 1200×630 封面。）
+目前全站 canonical / og:url / og:image / sitemap 已指向 GitHub Pages 地址 `https://anmuxi513.github.io/yifan-studio/`。
+等你买了自己的域名（如 `yifan.studio`），在 GitHub 仓库 Settings → Pages → Custom domain 绑定，然后全站搜索 `anmuxi513.github.io/yifan-studio` 替换成 `https://你的域名/`（三个文件都要改）。
+（`og:image` 指向 `assets/og-cover.png`，已生成 1200×630 封面。）
 
 ### ③ 身份信息 —— 名字 / 头像 / 简介
 
@@ -95,21 +98,47 @@ upwork / fiverr / linkedin / instagram: "https://..."   // 留 "" 即隐藏该�
 
 ---
 
-## 5. 部署上线（任选其一，都免费）
+## 5. 部署上线（已上线 · GitHub Pages）
 
-1. **Cloudflare Pages**（国内访问相对稳）：新建 Pages 项目 → 直接上传 `personal-site` 文件夹 → 得到 `*.pages.dev` → 绑定自定义域名。
-2. **Vercel / Netlify**：导入文件夹或 Git 仓库，Framework 选 Other / 无构建命令，输出目录填 `/`。
-3. **GitHub Pages**：把文件夹推到 GitHub 仓库 → Settings → Pages → 选 main 分支根目录。
-4. 买域名后（阿里云 / Cloudflare / Namecheap 等），按平台提示加 CNAME 解析即可。
+**当前状态：已上线** → https://anmuxi513.github.io/yifan-studio/
+仓库：https://github.com/anmuxi513/yifan-studio （public，`main` 分支根目录，GitHub Pages 自动构建）
 
-> 纯静态，没有任何服务端依赖；部署时上传整个文件夹即可（`README.md`、`serve.mjs` 可留可删）。
+**更新网站（每次改完文案 / 样片 / 联系方式）：**
+
+```bash
+cd D:\aicb\personal-site
+git add .
+git commit -m "Update site"
+git push
+```
+
+推送后 1–2 分钟 GitHub Pages 自动重建，刷新线上网址即可看到。
+
+**绑定自己的域名（推荐）：**
+
+1. 买域名（阿里云 / 腾讯云 / Cloudflare Registrar / Porkbun 等）。
+2. GitHub 仓库 → Settings → Pages → Custom domain，填 `www.你的域名.com`（或裸域）→ Save。
+3. 到域名 DNS 服务商添加记录：
+   - `www` → CNAME → `anmuxi513.github.io`
+   - 裸域 `@` → A 记录 → `185.199.108.153` / `185.199.109.153` / `185.199.110.153` / `185.199.111.153`（或 CNAME 到 `www`，看注册商支持）
+4. 等 DNS 生效（几分钟到几小时）后，在 Pages 页面勾选 **Enforce HTTPS**。
+5. 全站搜索 `anmuxi513.github.io/yifan-studio`，替换成 `https://你的域名/`（`index.html`、`robots.txt`、`sitemap.xml`）→ commit + push。
+
+**备选托管（国内访问更快 / 想用私有仓库）：**
+
+- **Cloudflare Pages**：连接 GitHub 仓库或上传文件夹，免费、无限流量，绑自定义域名；国内一般可访问（速度视线路）。
+- **腾讯云 EdgeOne Pages**：国内访问更友好；国内加速需按腾讯云要求备案。
+- **阿里云 OSS / 腾讯云 COS + CDN**：国内正式方案，需 ICP 备案。
+- **Vercel / Netlify**：免费，但 `*.vercel.app` / `*.netlify.app` 国内访问不稳定，建议只作备选。
+
+> 域名、备案、国内访问、卖货独立站（Shopify 等）的完整对比见 `D:\aicb\独立站上线指南_2026.md`。
 
 ---
 
 ## 6. 上线前检查清单
 
 - [ ] `site.config.js` 里邮箱、微信、WhatsApp、社交链接都换成真的（没用的填 `""` 隐藏）
-- [ ] `index.html` 里 `yourdomain.com` 全部换成真实域名；`og:url` 正确
+- [ ] 如果已绑定自定义域名：`index.html` / `robots.txt` / `sitemap.xml` 里的 `anmuxi513.github.io/yifan-studio` 已全部替换成新域名
 - [ ] 用手机打开检查：首屏、作品弹窗、报价、表单、语言切换（EN ↔ 中文）
 - [ ] 自己提交一次表单，确认邮件客户端能弹出、正文正确
 - [ ] 点一遍 5 张作品卡片，确认中英文弹窗都能打开、Esc/点遮罩可关闭
